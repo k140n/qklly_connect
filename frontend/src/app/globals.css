@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f6f7f9;
+  --bg-sky-glow: #e6f4fa;
+  --bg-sky-soft: #bee3f3;
+  --bg-dark-pill: #141517;
+  --bg-dark-cta: #161917;
+  --accent-brand: #ff4419;
+  --accent-whatsapp: #00d26a;
+  --accent-bubble: #d6eefa;
+  --text-ink: #1a1b1e;
+  --text-muted: #6b7280;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-sky-glow: var(--bg-sky-glow);
+  --color-sky-soft: var(--bg-sky-soft);
+  --color-dark-pill: var(--bg-dark-pill);
+  --color-dark-cta: var(--bg-dark-cta);
+  --color-brand: var(--accent-brand);
+  --color-whatsapp: var(--accent-whatsapp);
+  --color-bubble: var(--accent-bubble);
+  --color-ink: var(--text-ink);
+  --color-muted: var(--text-muted);
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+body {
+  background: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+.sky-ambient-glow {
+  background: radial-gradient(
+    ellipse 70% 50% at 50% 45%,
+    rgba(214, 238, 250, 0.75) 0%,
+    rgba(230, 244, 250, 0.35) 55%,
+    transparent 100%
+  );
+}

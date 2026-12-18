@@ -1,0 +1,81 @@
+import Link from "next/link";
+import { CheckCircle2 } from "lucide-react";
+
+export default function WorkflowSteps({
+  data,
+}: {
+  data: Record<string, unknown>;
+}) {
+  const eyebrow = (data.eyebrow as string) || "HOW IT WORKS";
+  const heading = (data.heading as string) || "Onboarding, zero guesswork";
+  const steps =
+    (data.steps as { step: string; title: string; description: string }[]) || [];
+  const cta = (data.cta as { label: string; href: string }) || {
+    label: "Get Started",
+    href: "https://connect.qklly.ai/register",
+  };
+
+  return (
+    <section className="relative py-20 overflow-hidden">
+      <div aria-hidden className="absolute inset-0 sky-ambient-glow pointer-events-none" />
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-xs font-bold uppercase tracking-[0.08em] text-brand mb-3">
+            {eyebrow}
+          </div>
+          <h2 className="font-editorial text-4xl sm:text-5xl text-ink">
+            {heading}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {steps.map((s, idx) => (
+            <div
+              key={s.title}
+              className="bg-surface rounded-3xl p-5 border border-black/5 flex flex-col justify-between gap-5"
+            >
+              <div className="h-28 rounded-2xl bg-white border border-black/5 p-3.5 flex flex-col justify-between">
+                <span className="text-[11px] font-mono font-semibold text-muted">
+                  STEP {s.step || `0${idx + 1}`}
+                </span>
+                {idx === 3 ? (
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-medium">WABA Live</span>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-whatsapp text-white font-semibold text-[11px]">
+                      <CheckCircle2 className="w-3 h-3" /> Approved
+                    </span>
+                  </div>
+                ) : (
+                  <div className="h-2 rounded-full bg-surface overflow-hidden">
+                    <div
+                      className="h-full bg-dark-pill rounded-full"
+                      style={{ width: `${(idx + 1) * 28}%` }}
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <h3 className="text-base font-semibold text-ink">{s.title}</h3>
+                <p className="mt-1.5 text-xs text-muted leading-relaxed">
+                  {s.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            href={cta.href}
+            className="inline-flex items-center px-6 py-3 rounded-full bg-dark-pill text-white text-sm font-semibold hover:opacity-90 transition"
+          >
+            {cta.label}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
