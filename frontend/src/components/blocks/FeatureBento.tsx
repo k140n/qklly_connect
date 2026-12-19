@@ -1,4 +1,9 @@
 import { Check, MessageSquare, PhoneCall, Send, ShoppingBag, Users } from "lucide-react";
+import {
+  ScrollReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ui/MotionPrimitives";
 
 export default function FeatureBento({
   data,
@@ -22,19 +27,22 @@ export default function FeatureBento({
   return (
     <section className="py-20 bg-canvas">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
           <div className="text-xs font-bold uppercase tracking-[0.08em] text-brand mb-3">
             {eyebrow}
           </div>
           <h2 className="font-editorial text-4xl sm:text-5xl text-ink">
             {heading}
           </h2>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <StaggerGroup stagger={0.07} className="grid grid-cols-1 md:grid-cols-12 gap-5">
           {/* Top-Left Wide Card: AI Customer Support */}
           {first && (
-            <div className="md:col-span-7 bg-surface rounded-3xl p-6 sm:p-8 border border-black/5 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+            <StaggerItem
+              hoverY={-4}
+              className="md:col-span-7 bg-surface rounded-3xl p-6 sm:p-8 border border-black/5 hover:shadow-md transition-shadow grid grid-cols-1 sm:grid-cols-2 gap-6 items-center"
+            >
               <div className="space-y-4">
                 <h3 className="text-xl font-semibold text-ink">
                   {first.title}
@@ -68,7 +76,7 @@ export default function FeatureBento({
                   </span>
                 </div>
               </div>
-            </div>
+            </StaggerItem>
           )}
 
           {/* Remaining Bento Cards */}
@@ -87,9 +95,10 @@ export default function FeatureBento({
             const Icon = icons[idx % icons.length];
 
             return (
-              <div
+              <StaggerItem
                 key={feat.title}
-                className={`${spanClass} rounded-3xl p-6 border flex flex-col justify-between gap-6 ${isDark
+                hoverY={-4}
+                className={`${spanClass} rounded-3xl p-6 border hover:shadow-md transition-shadow flex flex-col justify-between gap-6 ${isDark
                     ? "bg-dark-cta text-white border-white/10"
                     : "bg-surface text-ink border-black/5"
                   }`}
@@ -109,10 +118,10 @@ export default function FeatureBento({
                     {feat.description}
                   </p>
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

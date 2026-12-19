@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { loginAdmin } from "@/lib/api";
@@ -29,8 +30,14 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-surface px-4">
       <div className="w-full max-w-md bg-canvas border border-black/10 rounded-3xl p-8 shadow-sm">
         <div className="flex items-center gap-3 mb-6">
-          <span className="h-9 w-9 rounded-xl bg-brand text-white flex items-center justify-center font-bold">
-            Q
+          <span className="h-10 w-10 rounded-xl bg-white border border-black/10 p-1 flex items-center justify-center shrink-0">
+            <Image
+              src="/images/qklly-icon.png"
+              alt="Qklly Connect"
+              width={40}
+              height={40}
+              className="w-full h-full object-contain"
+            />
           </span>
           <div>
             <h1 className="text-xl font-semibold">Qklly CMS Admin</h1>

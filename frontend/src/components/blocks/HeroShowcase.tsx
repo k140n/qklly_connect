@@ -1,5 +1,99 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Search, Send, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Bell,
+  Bot,
+  CheckCircle2,
+  Home,
+  Inbox,
+  MapPin,
+  MoreHorizontal,
+  Plus,
+  Search,
+  Send,
+  Settings,
+  SlidersHorizontal,
+  Sparkles,
+  Users,
+  X,
+} from "lucide-react";
+import {
+  HeroChatBubble,
+  HeroCopyReveal,
+  HeroHillsLayer,
+  HeroShowcaseStage,
+} from "./HeroMotion";
+
+const INBOX_THREADS = [
+  {
+    name: "Riya Sharma",
+    initials: "RS",
+    avatarBg: "bg-amber-100 text-amber-800",
+    time: "24s",
+    msg: "Hi Riya! How can I help with your order?",
+    channel: "WhatsApp",
+    dotColor: "bg-[#25D366]",
+    active: true,
+  },
+  {
+    name: "Arjun Mehta",
+    initials: "AM",
+    avatarBg: "bg-sky-100 text-sky-800",
+    time: "3m",
+    msg: "Tracking link for #QK-4921 sent via Shopify",
+    channel: "Shopify",
+    dotColor: "bg-[#95BF47]",
+    active: false,
+  },
+  {
+    name: "Neha Kapoor",
+    initials: "NK",
+    avatarBg: "bg-pink-100 text-pink-800",
+    time: "12m",
+    msg: "Can we automate Instagram DM replies?",
+    channel: "Instagram",
+    dotColor: "bg-gradient-to-tr from-[#fdf497] via-[#fd5949] to-[#d6249f]",
+    active: false,
+  },
+  {
+    name: "Kabir Verma",
+    initials: "KV",
+    avatarBg: "bg-emerald-100 text-emerald-800",
+    time: "1h",
+    msg: "Lead synced to Zoho CRM as Qualified",
+    channel: "Zoho",
+    dotColor: "bg-[#226DB4]",
+    active: false,
+  },
+];
+
+const QUEUED_THREADS = [
+  {
+    name: "Priya Nair",
+    initials: "PN",
+    avatarBg: "bg-violet-100 text-violet-800",
+    time: "4h",
+    msg: "Need Blue Tick verification setup...",
+  },
+  {
+    name: "Rohan Das",
+    initials: "RD",
+    avatarBg: "bg-orange-100 text-orange-800",
+    time: "5h",
+    msg: "Interested in 5L broadcast limit...",
+  },
+];
+
+const SHARED_MEDIA_SWATCHES = [
+  "from-sky-200 via-blue-100 to-indigo-200",
+  "from-emerald-200 via-teal-100 to-cyan-200",
+  "from-amber-200 via-orange-100 to-rose-200",
+  "from-violet-200 via-purple-100 to-pink-200",
+  "from-lime-200 via-emerald-100 to-green-200",
+  "from-slate-700 via-slate-600 to-slate-800",
+];
 
 export default function HeroShowcase({
   data,
@@ -19,210 +113,389 @@ export default function HeroShowcase({
     label: "Book a Demo",
     href: "https://wa.me/917994177751",
   };
-  const channels = (data.floating_channels as string[]) || [
-    "WhatsApp",
-    "Instagram",
-    "Shopify",
-    "Zoho",
-  ];
 
   return (
-    <section className="relative pt-28 pb-16 overflow-hidden bg-gradient-to-b from-[#6CC4F2] via-[#BDE4FA] to-[#FFFFFF]">
-      {/* Rolling Green Hills Silhouette at bottom of Hero */}
+    <section className="relative pt-28 pb-24 sm:pb-32 overflow-x-clip overflow-y-hidden bg-gradient-to-b from-[#6CC4F2] via-[#BDE4FA] to-[#E9F6FC]">
+      {/* Soft Cloud Glows in Sky Backdrop */}
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 h-56 pointer-events-none"
+        className="pointer-events-none absolute inset-0 overflow-hidden z-0"
       >
-        <svg
-          viewBox="0 0 1440 240"
-          preserveAspectRatio="none"
-          className="w-full h-full"
-        >
-          <path
-            d="M0,160 C320,70 560,210 920,130 C1180,75 1340,140 1440,110 L1440,240 L0,240 Z"
-            fill="#6DB66D"
-            fillOpacity="0.35"
-          />
-          <path
-            d="M0,195 C380,120 720,235 1120,155 C1290,120 1390,165 1440,150 L1440,240 L0,240 Z"
-            fill="#FFFFFF"
-          />
-        </svg>
+        <div className="absolute -left-24 top-20 h-64 w-[520px] rounded-full bg-white/45 blur-3xl" />
+        <div className="absolute right-[-100px] top-12 h-72 w-[560px] rounded-full bg-white/40 blur-3xl" />
+        <div className="absolute left-1/2 -translate-x-1/2 top-44 h-80 w-[780px] rounded-full bg-white/35 blur-3xl" />
       </div>
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 text-xs font-semibold text-dark-pill mb-5 shadow-sm">
-          <span className="h-2 w-2 rounded-full bg-whatsapp" />
-          {eyebrow}
-        </div>
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
+        <HeroCopyReveal delay={0}>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 backdrop-blur-sm border border-white/70 text-xs font-semibold text-dark-pill mb-5 shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-whatsapp animate-pulse" />
+            {eyebrow}
+          </div>
+        </HeroCopyReveal>
 
-        <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-dark-pill max-w-4xl mx-auto">
-          {headline}
-        </h1>
+        <HeroCopyReveal delay={0.06}>
+          <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-dark-pill max-w-4xl mx-auto">
+            {headline}
+          </h1>
+        </HeroCopyReveal>
 
         {subheadline && (
-          <p className="mt-5 text-base sm:text-lg text-dark-pill/80 max-w-2xl mx-auto leading-relaxed">
-            {subheadline}
-          </p>
+          <HeroCopyReveal delay={0.12}>
+            <p className="mt-5 text-base sm:text-lg text-dark-pill/80 max-w-2xl mx-auto leading-relaxed">
+              {subheadline}
+            </p>
+          </HeroCopyReveal>
         )}
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href={primaryCta.href}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-dark-pill text-white text-sm font-semibold hover:opacity-90 transition shadow-lg"
-          >
-            {primaryCta.label}
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href={secondaryCta.href}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 text-dark-pill text-sm font-semibold border border-black/10 hover:bg-white transition"
-          >
-            {secondaryCta.label}
-          </Link>
-        </div>
+        <HeroCopyReveal delay={0.18}>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href={primaryCta.href}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-dark-pill text-white text-sm font-semibold hover:opacity-90 transition shadow-lg"
+            >
+              {primaryCta.label}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href={secondaryCta.href}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 text-dark-pill text-sm font-semibold border border-white/80 shadow-sm hover:bg-white transition"
+            >
+              {secondaryCta.label}
+            </Link>
+          </div>
+        </HeroCopyReveal>
 
-        {/* Centerpiece 3-Column Qklly Shared Inbox Mockup + Floating Channel Pills */}
-        <div className="relative mt-14 max-w-5xl mx-auto">
-          {/* Floating Tilted Channel Badges */}
-          {channels[0] && (
-            <div className="hidden lg:flex absolute -left-8 top-14 -rotate-6 z-20 items-center gap-2 px-4 py-2.5 rounded-2xl bg-white shadow-xl border border-black/5 text-xs font-semibold">
-              <span className="h-3 w-3 rounded-full bg-whatsapp" />
-              {channels[0]}
-            </div>
-          )}
-          {channels[1] && (
-            <div className="hidden lg:flex absolute -left-4 bottom-24 rotate-6 z-20 items-center gap-2 px-4 py-2.5 rounded-2xl bg-white shadow-xl border border-black/5 text-xs font-semibold">
-              <span className="h-3 w-3 rounded-full bg-brand" />
-              {channels[1]}
-            </div>
-          )}
-          {channels[2] && (
-            <div className="hidden lg:flex absolute -right-8 top-16 rotate-6 z-20 items-center gap-2 px-4 py-2.5 rounded-2xl bg-white shadow-xl border border-black/5 text-xs font-semibold">
-              <span className="h-3 w-3 rounded-full bg-emerald-600" />
-              {channels[2]}
-            </div>
-          )}
-          {channels[3] && (
-            <div className="hidden lg:flex absolute -right-4 bottom-20 -rotate-6 z-20 items-center gap-2 px-4 py-2.5 rounded-2xl bg-white shadow-xl border border-black/5 text-xs font-semibold">
-              <span className="h-3 w-3 rounded-full bg-blue-600" />
-              {channels[3]}
-            </div>
-          )}
-
-          {/* Desktop App Card */}
-          <div className="bg-white rounded-3xl shadow-2xl border border-black/10 overflow-hidden text-left">
-            {/* Top App Bar */}
-            <div className="px-5 py-3 border-b border-black/5 flex items-center justify-between bg-surface/60">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                <span className="ml-3 text-xs font-semibold text-ink">
-                  Qklly Connect — Shared Team Inbox
+        {/* Centerpiece Frosted Sky-Blue Dashboard + Orbiting Flying App Icons */}
+        <HeroShowcaseStage>
+          <div className="rounded-[28px] bg-[#C9E3F0]/75 backdrop-blur-md p-2 sm:p-3 border border-white/85 shadow-[0_32px_80px_-20px_rgba(14,53,78,0.28),0_12px_28px_-12px_rgba(14,53,78,0.14)] text-left">
+            {/* Top App Chrome Bar */}
+            <div className="px-3 sm:px-4 pb-2.5 pt-1 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 shrink-0">
+                <Image
+                  src="/images/qklly-icon.png"
+                  alt="Qklly"
+                  width={26}
+                  height={26}
+                  className="rounded-lg shadow-sm"
+                />
+                <span className="text-sm font-bold text-dark-pill tracking-tight">
+                  Qklly Connect
                 </span>
               </div>
-              <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-lg bg-white border border-black/10 text-xs text-muted">
-                <Search className="w-3.5 h-3.5" />
-                <span>Ask AnswerNode</span>
-                <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-surface">
+
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border border-white text-xs text-muted w-full max-w-[260px] shadow-xs">
+                <Search className="w-3.5 h-3.5 shrink-0" />
+                <span className="flex-1 truncate">Ask a question</span>
+                <kbd className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-surface text-ink/70">
                   ⌘K
                 </kbd>
               </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="hidden md:flex h-7 w-7 rounded-full bg-white/90 border border-white items-center justify-center shadow-xs">
+                  <Sparkles className="w-3.5 h-3.5 text-brand" />
+                </span>
+                <div className="hidden sm:flex items-center -space-x-1.5">
+                  <span className="h-6 w-6 rounded-full bg-amber-200 ring-2 ring-white text-[9px] font-bold flex items-center justify-center text-amber-900">
+                    A
+                  </span>
+                  <span className="h-6 w-6 rounded-full bg-sky-200 ring-2 ring-white text-[9px] font-bold flex items-center justify-center text-sky-900">
+                    R
+                  </span>
+                  <span className="h-6 w-6 rounded-full bg-emerald-200 ring-2 ring-white text-[9px] font-bold flex items-center justify-center text-emerald-900">
+                    N
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-pill text-white text-[11px] font-semibold shadow-sm">
+                  <Plus className="w-3 h-3" /> Invite
+                </span>
+                <span className="hidden sm:flex h-7 w-7 rounded-full bg-white/90 border border-white items-center justify-center text-dark-pill/70 shadow-xs">
+                  <Bell className="w-3.5 h-3.5" />
+                </span>
+              </div>
             </div>
 
-            {/* 3-Column Inbox Layout */}
-            <div className="grid grid-cols-1 md:grid-cols-12 min-h-[340px]">
-              {/* Left Thread List */}
-              <div className="md:col-span-3 border-r border-black/5 p-3 space-y-2 bg-surface/30">
-                <div className="text-xs font-semibold px-2 py-1 text-muted">
-                  Your Inbox (7)
+            {/* Inner 4-Column White Dashboard Surface */}
+            <div className="flex rounded-[20px] bg-white border border-white/90 overflow-hidden shadow-sm min-h-[380px] sm:min-h-[420px]">
+              {/* Col 1: Slim Left Icon Rail */}
+              <div className="hidden sm:flex flex-col items-center justify-between w-12 py-4 border-r border-black/5 bg-surface/40 shrink-0">
+                <div className="flex flex-col items-center gap-2.5">
+                  <span className="h-8 w-8 rounded-xl flex items-center justify-center text-muted hover:bg-white transition">
+                    <Home className="w-4 h-4" />
+                  </span>
+                  <span className="h-8 w-8 rounded-xl bg-dark-pill text-white flex items-center justify-center shadow-sm">
+                    <Inbox className="w-4 h-4" />
+                  </span>
+                  <span className="h-8 w-8 rounded-xl flex items-center justify-center text-muted hover:bg-white transition">
+                    <Users className="w-4 h-4" />
+                  </span>
+                  <span className="h-8 w-8 rounded-xl flex items-center justify-center text-muted hover:bg-white transition">
+                    <Bot className="w-4 h-4" />
+                  </span>
                 </div>
-                {[
-                  { name: "Riya Sharma", msg: "Interested in Plus plan...", active: true, channel: "WhatsApp" },
-                  { name: "Arjun Mehta", msg: "Track order #QK-4921", active: false, channel: "Shopify" },
-                  { name: "Neha Kapoor", msg: "Need Blue Tick setup", active: false, channel: "Instagram" },
-                ].map((t) => (
-                  <div
-                    key={t.name}
-                    className={`p-2.5 rounded-xl border text-xs ${t.active
-                        ? "bg-white border-black/10 shadow-sm"
-                        : "border-transparent hover:bg-white/60"
-                      }`}
-                  >
-                    <div className="flex items-center justify-between font-semibold">
-                      <span>{t.name}</span>
-                      <span className="text-[10px] text-whatsapp font-medium">
-                        {t.channel}
-                      </span>
-                    </div>
-                    <div className="text-muted truncate mt-0.5">{t.msg}</div>
-                  </div>
-                ))}
+                <div className="flex flex-col items-center gap-2">
+                  <span className="h-8 w-8 rounded-xl flex items-center justify-center text-muted hover:bg-white transition">
+                    <Settings className="w-4 h-4" />
+                  </span>
+                </div>
               </div>
 
-              {/* Center Active Conversation */}
-              <div className="md:col-span-6 p-4 flex flex-col justify-between bg-white">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between pb-2 border-b border-black/5">
-                    <div className="text-xs font-semibold">Riya Sharma • +91 98••• 4210</div>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                      <Sparkles className="w-3 h-3" /> AI Active
-                    </span>
-                  </div>
-
-                  <div className="max-w-[80%] rounded-2xl rounded-tl-sm bg-surface px-3.5 py-2.5 text-xs text-ink">
-                    Hi! Can Qklly send automated Shopify cart recovery messages on our Official WhatsApp number?
-                  </div>
-
-                  <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-bubble px-3.5 py-2.5 text-xs text-ink space-y-1.5">
-                    <div className="font-semibold text-[11px] text-brand flex items-center gap-1">
-                      <Sparkles className="w-3 h-3" /> Qklly AI AnswerNode
-                    </div>
-                    <p>
-                      Yes! Our Plus plan (₹1,999/mo) connects natively with Shopify for abandoned cart reminders, order updates, and 5,00,000 broadcasts/month. Want to book a quick demo?
-                    </p>
-                  </div>
+              {/* Col 2: Thread List */}
+              <div className="w-full sm:w-[220px] lg:w-[248px] border-r border-black/5 p-3 flex flex-col bg-white shrink-0">
+                <div className="flex items-center justify-between mb-2.5 px-1">
+                  <span className="text-xs font-bold text-ink">
+                    Your Inbox <span className="text-muted font-medium">(7)</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+                    WhatsApp
+                  </span>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 p-2 rounded-xl border border-black/10 bg-surface/40">
-                  <span className="text-xs text-muted flex-1 px-2">
-                    Reply or type / for WhatsApp templates...
+                <div className="flex items-center gap-1.5 mb-2.5">
+                  <div className="flex-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface border border-black/5 text-[11px] text-muted">
+                    <Search className="w-3 h-3" />
+                    <span>Search here...</span>
+                  </div>
+                  <span className="h-7 w-7 rounded-lg border border-black/5 bg-surface flex items-center justify-center text-muted">
+                    <SlidersHorizontal className="w-3 h-3" />
                   </span>
-                  <span className="h-7 w-7 rounded-lg bg-brand text-white flex items-center justify-center">
+                </div>
+
+                <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-surface mb-2.5 text-[10px] font-semibold text-center">
+                  <span className="py-1 rounded-md bg-white text-ink shadow-xs">
+                    Inbox
+                  </span>
+                  <span className="py-1 text-muted">Unread</span>
+                  <span className="py-1 text-muted">Archive</span>
+                </div>
+
+                <div className="space-y-1">
+                  {INBOX_THREADS.map((t) => (
+                    <div
+                      key={t.name}
+                      className={`p-2 rounded-xl flex items-start gap-2.5 transition ${
+                        t.active
+                          ? "bg-sky-glow/70 border border-sky-soft/70"
+                          : "border border-transparent hover:bg-surface/70"
+                      }`}
+                    >
+                      <div className="relative shrink-0">
+                        <div
+                          className={`h-8 w-8 rounded-full flex items-center justify-center text-[10px] font-bold ${t.avatarBg}`}
+                        >
+                          {t.initials}
+                        </div>
+                        <span
+                          className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full ring-2 ring-white ${t.dotColor}`}
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="text-[11px] font-semibold text-ink truncate">
+                            {t.name}
+                          </span>
+                          <span className="text-[9px] text-muted shrink-0">
+                            {t.time}
+                          </span>
+                        </div>
+                        <p className="text-[10px] text-muted truncate mt-0.5">
+                          {t.msg}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-3 pt-2.5 border-t border-black/5">
+                  <div className="text-[10px] font-semibold text-ink/80 px-1 mb-1.5">
+                    Queued (3)
+                  </div>
+                  <div className="space-y-1">
+                    {QUEUED_THREADS.map((q) => (
+                      <div
+                        key={q.name}
+                        className="p-1.5 rounded-lg flex items-center gap-2 opacity-80"
+                      >
+                        <div
+                          className={`h-6 w-6 rounded-full flex items-center justify-center text-[9px] font-bold shrink-0 ${q.avatarBg}`}
+                        >
+                          {q.initials}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[10px] font-semibold text-ink truncate">
+                              {q.name}
+                            </span>
+                            <span className="text-[9px] text-muted">
+                              {q.time}
+                            </span>
+                          </div>
+                          <p className="text-[9px] text-muted truncate">
+                            {q.msg}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Col 3: Active Conversation */}
+              <div className="hidden md:flex flex-1 flex-col bg-white min-w-0">
+                <div className="px-4 py-2.5 border-b border-black/5 flex items-center justify-between">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="h-8 w-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-[10px] font-bold shrink-0">
+                      RS
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1 text-xs font-semibold text-ink truncate">
+                        Riya Sharma
+                        <BadgeCheck className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                      </div>
+                      <div className="text-[10px] text-muted flex items-center gap-1">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+                        WhatsApp • #QK-112
+                      </div>
+                    </div>
+                  </div>
+                  <MoreHorizontal className="w-4 h-4 text-muted shrink-0" />
+                </div>
+
+                <div className="flex-1 p-4 space-y-3 bg-gradient-to-b from-surface/25 to-white overflow-hidden">
+                  <div className="text-center text-[10px] text-muted">
+                    Chat Started: Today, 02:14 PM
+                  </div>
+
+                  {/* Customer Message */}
+                  <HeroChatBubble side="left" delay={0.42} className="flex items-start gap-2 max-w-[82%]">
+                    <div className="h-6 w-6 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      RS
+                    </div>
+                    <div className="rounded-2xl rounded-tl-sm bg-surface px-3 py-2 text-[11px] text-ink leading-relaxed">
+                      Hi! Can Qklly send automated Shopify cart recovery messages on our official WhatsApp number?
+                    </div>
+                  </HeroChatBubble>
+
+                  {/* AI Handoff / Reply */}
+                  <HeroChatBubble side="right" delay={0.72} className="flex items-start justify-end gap-2">
+                    <div className="max-w-[78%] space-y-1 text-right">
+                      <div className="text-[9px] font-semibold text-brand flex items-center justify-end gap-1">
+                        <Sparkles className="w-2.5 h-2.5" /> Qklly AI
+                      </div>
+                      <div className="rounded-2xl rounded-tr-sm bg-[#FFF1EC] border border-[#FF4419]/15 px-3 py-2 text-[11px] text-ink text-left leading-relaxed">
+                        Yes! Connecting Shopify takes under 2 minutes with automated order updates and recovery reminders.
+                      </div>
+                    </div>
+                    <Image
+                      src="/images/qklly-icon.png"
+                      alt="Qklly AI"
+                      width={24}
+                      height={24}
+                      className="rounded-full shrink-0 mt-3.5"
+                    />
+                  </HeroChatBubble>
+
+                  {/* Agent Reply */}
+                  <HeroChatBubble side="right" delay={1.02} className="flex items-start justify-end gap-2">
+                    <div className="max-w-[82%] rounded-2xl rounded-tr-sm bg-bubble px-3 py-2 text-[11px] text-ink leading-relaxed">
+                      Hi Riya 👋 I&apos;ve enabled the Plus plan preview and synced your store catalog to WhatsApp!
+                    </div>
+                    <div className="h-6 w-6 rounded-full bg-dark-pill text-white text-[9px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      Y
+                    </div>
+                  </HeroChatBubble>
+
+                  {/* Customer Followup */}
+                  <HeroChatBubble side="left" delay={1.32} className="flex items-start gap-2 max-w-[76%]">
+                    <div className="h-6 w-6 rounded-full bg-amber-100 text-amber-800 text-[9px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      RS
+                    </div>
+                    <div className="rounded-2xl rounded-tl-sm bg-surface px-3 py-2 text-[11px] text-ink leading-relaxed">
+                      Awesome, also pushing qualified leads directly to Zoho CRM.
+                    </div>
+                  </HeroChatBubble>
+                </div>
+
+                {/* Composer */}
+                <div className="px-4 py-2.5 border-t border-black/5 bg-white flex items-center gap-2">
+                  <div className="flex-1 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface/70 border border-black/5 text-[11px] text-muted">
+                    <span className="truncate">Reply or type / for WhatsApp templates...</span>
+                  </div>
+                  <span className="h-8 w-8 rounded-xl bg-brand text-white flex items-center justify-center shadow-sm shrink-0">
                     <Send className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </div>
 
-              {/* Right Customer CRM Sidebar */}
-              <div className="hidden md:block md:col-span-3 border-l border-black/5 p-4 bg-surface/30 space-y-3 text-xs">
-                <div className="font-semibold">Contact Profile</div>
-                <div className="p-3 rounded-xl bg-white border border-black/5 space-y-1.5">
-                  <div className="font-medium">Riya Sharma</div>
-                  <div className="text-muted">Zoho CRM • Qualified</div>
-                  <div className="flex items-center gap-1 text-emerald-700 pt-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Opted-in</span>
+              {/* Col 4: Contact Profile Panel */}
+              <div className="hidden lg:flex flex-col w-[220px] border-l border-black/5 p-3.5 bg-white shrink-0">
+                <div className="flex items-center justify-between text-muted mb-3">
+                  <span className="text-[11px] font-semibold text-ink">
+                    Contact
+                  </span>
+                  <X className="w-3.5 h-3.5" />
+                </div>
+
+                <div className="text-center pb-3.5 border-b border-black/5">
+                  <div className="h-14 w-14 mx-auto rounded-full bg-gradient-to-br from-amber-200 to-orange-300 text-amber-950 font-bold text-base flex items-center justify-center shadow-sm ring-4 ring-surface">
+                    RS
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-center gap-1 text-xs font-bold text-ink">
+                    Riya Sharma
+                    <BadgeCheck className="w-3.5 h-3.5 text-sky-500" />
+                  </div>
+                  <div className="text-[10px] text-muted mt-0.5">
+                    riya@brandstore.in
+                  </div>
+                  <div className="mt-1 inline-flex items-center gap-1 text-[10px] text-muted">
+                    <MapPin className="w-3 h-3" /> Bengaluru, India
+                  </div>
+                  <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">
+                    <CheckCircle2 className="w-3 h-3" /> Opted-in • Zoho Synced
                   </div>
                 </div>
-                <div className="p-3 rounded-xl bg-white border border-black/5 space-y-1">
-                  <div className="text-[11px] text-muted uppercase">Tags</div>
-                  <div className="flex flex-wrap gap-1 pt-1">
-                    <span className="px-2 py-0.5 rounded-full bg-surface text-[11px]">
-                      CTWA Lead
+
+                <div className="pt-3 flex-1">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] font-semibold text-ink">
+                      Shared Media
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-surface text-[11px]">
-                      Shopify
-                    </span>
+                    <span className="text-[10px] text-muted">View all</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {SHARED_MEDIA_SWATCHES.map((grad, idx) => (
+                      <div
+                        key={grad}
+                        className={`aspect-square rounded-lg bg-gradient-to-br ${grad} flex items-center justify-center text-[10px] font-bold text-white shadow-inner`}
+                      >
+                        {idx === SHARED_MEDIA_SWATCHES.length - 1 ? "5+" : ""}
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </HeroShowcaseStage>
       </div>
+
+      {/* Foreground Lush Green Rolling Hills Overlapping Bottom of Mockup */}
+      <HeroHillsLayer>
+        <div className="relative w-full">
+          <Image
+            src="/images/hero-hills.png"
+            alt=""
+            width={1344}
+            height={478}
+            priority
+            className="block w-full h-[195px] sm:h-[260px] lg:h-[300px] xl:h-[325px] object-cover object-top drop-shadow-[0_-10px_28px_rgba(30,75,20,0.16)]"
+          />
+          {/* Clean white ground band blending into LogoStrip below */}
+          <div className="w-full h-5 bg-white" />
+        </div>
+      </HeroHillsLayer>
     </section>
   );
 }
-

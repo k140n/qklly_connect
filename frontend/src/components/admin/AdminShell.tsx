@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -74,8 +75,14 @@ export default function AdminShell({
       <aside className="w-64 shrink-0 bg-dark-pill text-white flex flex-col justify-between p-5">
         <div>
           <div className="flex items-center gap-2.5 px-2 pb-6 border-b border-white/10">
-            <span className="h-8 w-8 rounded-lg bg-brand flex items-center justify-center font-bold text-sm">
-              Q
+            <span className="h-8 w-8 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0">
+              <Image
+                src="/images/qklly-icon.png"
+                alt="Qklly Connect"
+                width={32}
+                height={32}
+                className="w-full h-full object-contain"
+              />
             </span>
             <div>
               <div className="font-semibold text-sm leading-tight">Qklly CMS</div>

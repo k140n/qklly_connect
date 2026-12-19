@@ -16,6 +16,7 @@ export default function JsonLd({
       "@type": "Organization",
       name: settings?.site_name || "Qklly Connect",
       url: SITE_URL,
+      logo: `${SITE_URL}/images/qklly-logo.png`,
       description: settings?.tagline || "AI-Powered WhatsApp Business Automation",
     },
   ];

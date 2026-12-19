@@ -1,5 +1,10 @@
 import Link from "next/link";
 import { Check, Sparkles } from "lucide-react";
+import {
+  ScrollReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ui/MotionPrimitives";
 
 export default function SplitFeature({
   data,
@@ -19,7 +24,7 @@ export default function SplitFeature({
   return (
     <section className="py-20 bg-canvas">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-6 space-y-6">
+        <ScrollReveal direction="right" className="lg:col-span-6 space-y-6">
           <div className="text-xs font-bold uppercase tracking-[0.08em] text-brand">
             {eyebrow}
           </div>
@@ -30,16 +35,16 @@ export default function SplitFeature({
             <p className="text-base text-muted leading-relaxed">{description}</p>
           )}
 
-          <ul className="space-y-3">
+          <StaggerGroup stagger={0.07} className="space-y-3">
             {bullets.map((b) => (
-              <li key={b} className="flex items-start gap-3 text-sm text-ink">
+              <StaggerItem key={b} className="flex items-start gap-3 text-sm text-ink">
                 <span className="mt-0.5 h-5 w-5 rounded-full bg-sky-glow text-dark-pill flex items-center justify-center shrink-0">
                   <Check className="w-3.5 h-3.5" />
                 </span>
                 <span>{b}</span>
-              </li>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGroup>
 
           <div className="pt-2">
             <Link
@@ -49,9 +54,9 @@ export default function SplitFeature({
               {cta.label}
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div className="lg:col-span-6">
+        <ScrollReveal direction="left" delay={0.1} scale={0.97} className="lg:col-span-6">
           <div className="relative bg-surface rounded-3xl p-6 sm:p-8 border border-black/5">
             <div className="bg-white rounded-2xl p-5 shadow-md border border-black/5 space-y-4">
               <div className="flex items-center justify-between">
@@ -91,7 +96,7 @@ export default function SplitFeature({
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

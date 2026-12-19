@@ -3,6 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Check } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  MOTION_EASE,
+  ScrollReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ui/MotionPrimitives";
 
 interface PlanItem {
   name: string;
@@ -23,6 +30,7 @@ export default function PricingTable({
   data: Record<string, unknown>;
 }) {
   const [annual, setAnnual] = useState(false);
+  const prefersReduced = useReducedMotion();
   const eyebrow = (data.eyebrow as string) || "PRICING";
   const heading = (data.heading as string) || "Discover our best plans";
   const plans = (data.plans as PlanItem[]) || [];
@@ -30,44 +38,57 @@ export default function PricingTable({
   return (
     <section className="py-20 bg-canvas">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-8">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-8">
           <div className="text-xs font-bold uppercase tracking-[0.08em] text-brand mb-3">
             {eyebrow}
           </div>
           <h2 className="font-editorial text-4xl sm:text-5xl text-ink">
             {heading}
           </h2>
-        </div>
+        </ScrollReveal>
 
-        {/* Segmented Billing Toggle */}
-        <div className="flex justify-center mb-12">
+        {/* Segmented Billing Toggle with Sliding Active Pill */}
+        <ScrollReveal delay={0.06} className="flex justify-center mb-12">
           <div className="inline-flex p-1 rounded-full bg-surface border border-black/5">
             <button
               type="button"
               onClick={() => setAnnual(false)}
-              className={`px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
-                !annual
-                  ? "bg-dark-pill text-white shadow-sm"
-                  : "text-muted hover:text-ink"
+              className={`relative px-5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                !annual ? "text-white" : "text-muted hover:text-ink"
               }`}
             >
-              Monthly
+              {!annual && (
+                <motion.span
+                  layoutId="pricing-billing-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-dark-pill shadow-sm"
+                />
+              )}
+              <span className="relative z-10">Monthly</span>
             </button>
             <button
               type="button"
               onClick={() => setAnnual(true)}
-              className={`px-5 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
-                annual
-                  ? "bg-dark-pill text-white shadow-sm"
-                  : "text-muted hover:text-ink"
+              className={`relative px-5 py-2 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                annual ? "text-white" : "text-muted hover:text-ink"
               }`}
             >
-              Annually (2 months free)
+              {annual && (
+                <motion.span
+                  layoutId="pricing-billing-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-dark-pill shadow-sm"
+                />
+              )}
+              <span className="relative z-10">Annually (2 months free)</span>
             </button>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <StaggerGroup
+          stagger={0.09}
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+        >
           {plans.map((plan) => {
             const price =
               annual && plan.annual_price
@@ -75,16 +96,17 @@ export default function PricingTable({
                 : plan.monthly_price;
 
             return (
-              <div
+              <StaggerItem
                 key={plan.name}
-                className={`relative rounded-3xl p-7 flex flex-col justify-between transition ${
+                hoverY={-4}
+                className={`relative rounded-3xl p-7 flex flex-col justify-between transition-shadow ${
                   plan.highlighted
                     ? "bg-gradient-to-b from-[#AEE2F8] to-[#FFFFFF] border border-dark-pill shadow-xl"
-                    : "bg-surface border border-black/5"
+                    : "bg-surface border border-black/5 hover:shadow-md"
                 }`}
               >
                 {plan.badge && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-dark-pill text-white text-[11px] font-semibold">
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-dark-pill text-white text-[11px] font-semibold shadow-sm">
                     {plan.badge}
                   </span>
                 )}
@@ -93,10 +115,25 @@ export default function PricingTable({
                   <div className="text-xs font-bold uppercase tracking-wider text-muted">
                     {plan.name}
                   </div>
-                  <div className="mt-3 flex items-baseline gap-1.5">
-                    <span className="text-4xl font-bold tracking-tight text-ink">
-                      {price}
-                    </span>
+                  <div className="mt-3 flex items-baseline gap-1.5 min-h-[42px] overflow-hidden">
+                    {prefersReduced ? (
+                      <span className="text-4xl font-bold tracking-tight text-ink">
+                        {price}
+                      </span>
+                    ) : (
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.span
+                          key={price}
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -12 }}
+                          transition={{ duration: 0.22, ease: MOTION_EASE }}
+                          className="text-4xl font-bold tracking-tight text-ink inline-block"
+                        >
+                          {price}
+                        </motion.span>
+                      </AnimatePresence>
+                    )}
                     <span className="text-sm text-muted">{plan.period}</span>
                   </div>
                   <p className="mt-3 text-sm text-muted leading-relaxed">
@@ -134,12 +171,11 @@ export default function PricingTable({
                     ))}
                   </ul>
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );
 }
-

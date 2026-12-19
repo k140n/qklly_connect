@@ -1,3 +1,9 @@
+import {
+  ScrollReveal,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/ui/MotionPrimitives";
+
 export default function ProblemCards({
   data,
 }: {
@@ -15,20 +21,21 @@ export default function ProblemCards({
       <div aria-hidden className="absolute inset-0 sky-ambient-glow pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-12">
           <div className="text-xs font-bold uppercase tracking-[0.08em] text-brand mb-3">
             {eyebrow}
           </div>
           <h2 className="font-editorial text-4xl sm:text-5xl text-ink leading-tight">
             {heading}
           </h2>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerGroup stagger={0.09} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {cards.map((card, idx) => (
-            <div
+            <StaggerItem
               key={card.title}
-              className="bg-surface rounded-3xl p-6 border border-black/5 flex flex-col justify-between gap-6"
+              hoverY={-4}
+              className="bg-surface rounded-3xl p-6 border border-black/5 hover:border-brand/20 hover:shadow-md transition-shadow flex flex-col justify-between gap-6"
             >
               {/* Micro UI Visual */}
               <div className="h-40 rounded-2xl bg-white border border-black/5 p-4 flex flex-col justify-center">
@@ -76,9 +83,9 @@ export default function ProblemCards({
                   {card.description}
                 </p>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

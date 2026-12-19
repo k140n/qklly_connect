@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { CheckCircle2, MessageSquare, Star } from "lucide-react";
+import { CheckCircle2, Star } from "lucide-react";
+import { motion } from "motion/react";
+import { ScrollReveal } from "@/components/ui/MotionPrimitives";
 import { submitLead } from "@/lib/api";
 import type { GlobalSettings } from "@/lib/types";
 
@@ -75,9 +78,11 @@ export default function DarkCtaFooter({
   return (
     <footer className="relative bg-dark-cta text-white pt-20 overflow-hidden">
       {/* Moody atmospheric dark green hills glow */}
-      <div
+      <motion.div
         aria-hidden
-        className="absolute inset-0 pointer-events-none opacity-60"
+        animate={{ opacity: [0.45, 0.72, 0.45], scale: [1, 1.05, 1] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-0 pointer-events-none will-change-transform"
         style={{
           background:
             "radial-gradient(ellipse 80% 55% at 50% 10%, rgba(45, 74, 52, 0.55) 0%, rgba(22, 25, 23, 0.95) 65%)",
@@ -87,7 +92,7 @@ export default function DarkCtaFooter({
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         {/* Top Dark CTA Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 items-end">
-          <div className="lg:col-span-7 space-y-6">
+          <ScrollReveal className="lg:col-span-7 space-y-6">
             <h2 className="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[1.02] text-white">
               {heading}
             </h2>
@@ -128,9 +133,9 @@ export default function DarkCtaFooter({
               </div>
               <span>{ratingLabel}</span>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-5 lg:text-right space-y-3">
+          <ScrollReveal delay={0.12} className="lg:col-span-5 lg:text-right space-y-3">
             <div className="text-xs uppercase tracking-wider text-white/55">
               Connect via Channels & AI
             </div>
@@ -146,11 +151,11 @@ export default function DarkCtaFooter({
                 )
               )}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* White Rounded-Top Footer Card */}
-        <div className="bg-canvas text-ink rounded-t-[2rem] px-6 sm:px-10 pt-10 pb-8 shadow-2xl overflow-hidden">
+        <ScrollReveal scale={0.97} delay={0.08} className="bg-canvas text-ink rounded-t-[2rem] px-6 sm:px-10 pt-10 pb-8 shadow-2xl overflow-hidden">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-black/5">
             {footerColumns.map((col) => (
               <div key={col.title}>
@@ -190,16 +195,17 @@ export default function DarkCtaFooter({
             </div>
           </div>
 
-          {/* Giant Wordmark */}
-          <div className="pt-6 flex items-center justify-center gap-3 sm:gap-5 select-none">
-            <span className="h-10 w-10 sm:h-16 sm:w-16 lg:h-20 lg:w-20 rounded-xl sm:rounded-2xl bg-brand flex items-center justify-center shrink-0">
-              <MessageSquare className="w-5 h-5 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-white fill-white/20" />
-            </span>
-            <span className="font-sans font-bold tracking-tighter whitespace-nowrap text-[clamp(2.25rem,8.5vw,6.25rem)] leading-none text-dark-pill">
-              {settings?.site_name || "Qklly Connect"}
-            </span>
+          {/* Official Wordmark */}
+          <div className="pt-6 pb-2 flex items-center justify-center select-none">
+            <Image
+              src="/images/qklly-logo.png"
+              alt={settings?.site_name || "Qklly Connect"}
+              width={2000}
+              height={362}
+              className="w-full max-w-4xl h-auto object-contain"
+            />
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </footer>
   );
