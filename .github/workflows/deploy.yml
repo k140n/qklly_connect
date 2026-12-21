@@ -29,6 +29,7 @@ jobs:
             fi
             pip install -r requirements.txt
             python manage.py migrate --noinput
+            python manage.py seed_qklly
             python manage.py collectstatic --noinput || true
             deactivate || true
 
