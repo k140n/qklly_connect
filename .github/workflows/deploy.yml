@@ -1,13 +1,9 @@
 name: Deploy to Server
 
-# Currently triggered manually via the Actions tab so pushes don't fail
-# before your server secrets are configured. Once SSH_HOST, SSH_USER,
-# SSH_KEY, and DEPLOY_PATH are added under Settings -> Secrets and variables
-# -> Actions, uncomment the `push` block below to auto-deploy on push to main.
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
 
 jobs:
   deploy:
@@ -41,6 +37,7 @@ jobs:
             npm ci
             npm run build
 
-            # --- Restart services (adjust to match your server: systemd, pm2, docker, etc.) ---
-            # sudo systemctl restart qklly-backend qklly-frontend
-            # pm2 restart all
+            # --- Restart PM2 services ---
+            pm2 restart qklly-backend qklly-frontend --update-env
+            pm2 save
+
