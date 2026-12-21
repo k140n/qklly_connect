@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -24,6 +25,7 @@ export default function FaqAccordion({
   const prefersReduced = useReducedMotion();
   const heading = (data.heading as string) || "Questions? We have the answers.";
   const items = (data.items as FaqItem[]) || [];
+  const footerLink = data.footer_link as { label: string; href: string } | undefined;
 
   return (
     <section id="faq-1" className="relative py-20 overflow-hidden">
@@ -94,6 +96,17 @@ export default function FaqAccordion({
             );
           })}
         </StaggerGroup>
+
+        {footerLink?.href && (
+          <ScrollReveal delay={0.08} className="mt-8 text-center">
+            <Link
+              href={footerLink.href}
+              className="inline-flex items-center text-sm font-semibold text-brand hover:underline transition"
+            >
+              {footerLink.label} →
+            </Link>
+          </ScrollReveal>
+        )}
       </div>
     </section>
   );

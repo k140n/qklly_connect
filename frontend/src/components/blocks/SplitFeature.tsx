@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
 import {
   ScrollReveal,
   StaggerGroup,
@@ -20,6 +20,11 @@ export default function SplitFeature({
     label: "Try for free",
     href: "https://connect.qklly.ai/register",
   };
+  const secondaryCta = data.secondary_cta as
+    | { label: string; href: string }
+    | undefined;
+  const imageUrl = (data.image_url as string) || "";
+  const imageAlt = (data.image_alt as string) || heading;
 
   return (
     <section className="py-20 bg-canvas">
@@ -46,55 +51,75 @@ export default function SplitFeature({
             ))}
           </StaggerGroup>
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center gap-4">
             <Link
               href={cta.href}
               className="inline-flex items-center px-6 py-3 rounded-full bg-dark-pill text-white text-sm font-semibold hover:opacity-90 transition"
             >
               {cta.label}
             </Link>
+            {secondaryCta?.label && secondaryCta?.href && (
+              <Link
+                href={secondaryCta.href}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-brand transition"
+              >
+                <span>{secondaryCta.label}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            )}
           </div>
         </ScrollReveal>
 
         <ScrollReveal direction="left" delay={0.1} scale={0.97} className="lg:col-span-6">
           <div className="relative bg-surface rounded-3xl p-6 sm:p-8 border border-black/5">
-            <div className="bg-white rounded-2xl p-5 shadow-md border border-black/5 space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <span className="h-9 w-9 rounded-full bg-brand text-white flex items-center justify-center text-xs font-bold">
-                    AI
+            {imageUrl ? (
+              <div className="bg-white rounded-2xl p-3 shadow-md border border-black/5 overflow-hidden">
+                <img
+                  src={imageUrl}
+                  alt={imageAlt}
+                  loading="lazy"
+                  className="w-full h-auto max-h-[380px] object-contain rounded-xl mx-auto"
+                />
+              </div>
+            ) : (
+              <div className="bg-white rounded-2xl p-5 shadow-md border border-black/5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-9 w-9 rounded-full bg-brand text-white flex items-center justify-center text-xs font-bold">
+                      AI
+                    </span>
+                    <div>
+                      <div className="text-sm font-semibold">AnswerNode Bot</div>
+                      <div className="text-xs text-whatsapp">Online • 24/7</div>
+                    </div>
+                  </div>
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-sky-glow font-medium">
+                    WhatsApp Flow
                   </span>
-                  <div>
-                    <div className="text-sm font-semibold">AnswerNode Bot</div>
-                    <div className="text-xs text-whatsapp">Online • 24/7</div>
+                </div>
+
+                <div className="space-y-2.5 text-xs">
+                  <div className="bg-surface rounded-xl p-3">
+                    Customer: &ldquo;Send me your catalog for skincare kits.&rdquo;
+                  </div>
+                  <div className="bg-bubble rounded-xl p-3 space-y-1">
+                    <div className="font-semibold flex items-center gap-1 text-brand">
+                      <Sparkles className="w-3 h-3" /> Sent Interactive Catalog
+                    </div>
+                    <p className="text-ink/85">
+                      3 matching kits shared with instant WhatsApp Pay checkout link.
+                    </p>
                   </div>
                 </div>
-                <span className="text-xs px-2.5 py-1 rounded-full bg-sky-glow font-medium">
-                  WhatsApp Flow
-                </span>
-              </div>
 
-              <div className="space-y-2.5 text-xs">
-                <div className="bg-surface rounded-xl p-3">
-                  Customer: &ldquo;Send me your catalog for skincare kits.&rdquo;
-                </div>
-                <div className="bg-bubble rounded-xl p-3 space-y-1">
-                  <div className="font-semibold flex items-center gap-1 text-brand">
-                    <Sparkles className="w-3 h-3" /> Sent Interactive Catalog
-                  </div>
-                  <p className="text-ink/85">
-                    3 matching kits shared with instant WhatsApp Pay checkout link.
-                  </p>
+                <div className="flex items-center justify-between pt-2 border-t border-black/5 text-xs text-muted">
+                  <span>Voice Note • 0:31</span>
+                  <span className="px-2.5 py-1 rounded-full bg-red-600 text-white font-medium">
+                    Transcribed
+                  </span>
                 </div>
               </div>
-
-              <div className="flex items-center justify-between pt-2 border-t border-black/5 text-xs text-muted">
-                <span>Voice Note • 0:31</span>
-                <span className="px-2.5 py-1 rounded-full bg-red-600 text-white font-medium">
-                  Transcribed
-                </span>
-              </div>
-            </div>
+            )}
           </div>
         </ScrollReveal>
       </div>

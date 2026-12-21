@@ -221,6 +221,8 @@ function ToolIcon({ tool }: { tool: string }): ReactNode {
   }
 }
 
+type ToolItem = string | { name: string; href?: string };
+
 export default function IntegrationsStrip({
   data,
 }: {
@@ -230,7 +232,8 @@ export default function IntegrationsStrip({
   const heading =
     (data.heading as string) || "Works with the tools you already use";
   const description = (data.description as string) || "";
-  const tools = (data.tools as string[]) || [];
+  const variant = (data.variant as string) || "wrap";
+  const tools = (data.tools as ToolItem[]) || [];
   const cta = (data.cta as { label: string; href: string }) || {
     label: "View all integrations",
     href: "/products",
@@ -255,22 +258,104 @@ export default function IntegrationsStrip({
           )}
         </ScrollReveal>
 
-        <StaggerGroup
-          stagger={0.055}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3.5"
-        >
-          {tools.map((tool) => (
-            <StaggerItem
-              key={tool}
-              hoverY={-4}
-              hoverScale={1.03}
-              className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white border border-black/10 shadow-sm hover:shadow-md transition-shadow"
-            >
-              <ToolIcon tool={tool} />
-              <span className="text-sm font-medium text-ink">{tool}</span>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+        {variant === "marquee" && tools.length > 0 ? (
+          <div
+            className="mt-10 overflow-hidden"
+            style={{
+              maskImage:
+                "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)",
+              WebkitMaskImage:
+                "linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)",
+            }}
+          >
+            <div className="flex gap-4 w-max animate-logo-marquee py-1">
+              <div className="flex gap-4 shrink-0">
+                {tools.map((tool) => {
+                  const name = typeof tool === "string" ? tool : tool.name;
+                  const href = typeof tool === "string" ? undefined : tool.href;
+                  const content = (
+                    <>
+                      <ToolIcon tool={name} />
+                      <span className="text-sm font-medium text-ink whitespace-nowrap">
+                        {name}
+                      </span>
+                    </>
+                  );
+                  const cls =
+                    "flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white border border-black/10 shadow-sm hover:shadow-md hover:border-black/20 transition shrink-0";
+                  return href ? (
+                    <Link key={`p-${name}`} href={href} className={cls}>
+                      {content}
+                    </Link>
+                  ) : (
+                    <div key={`p-${name}`} className={cls}>
+                      {content}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="flex gap-4 shrink-0" aria-hidden="true">
+                {tools.map((tool) => {
+                  const name = typeof tool === "string" ? tool : tool.name;
+                  const href = typeof tool === "string" ? undefined : tool.href;
+                  const content = (
+                    <>
+                      <ToolIcon tool={name} />
+                      <span className="text-sm font-medium text-ink whitespace-nowrap">
+                        {name}
+                      </span>
+                    </>
+                  );
+                  const cls =
+                    "flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white border border-black/10 shadow-sm hover:shadow-md hover:border-black/20 transition shrink-0";
+                  return href ? (
+                    <Link key={`d-${name}`} href={href} tabIndex={-1} className={cls}>
+                      {content}
+                    </Link>
+                  ) : (
+                    <div key={`d-${name}`} className={cls}>
+                      {content}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <StaggerGroup
+            stagger={0.055}
+            className="mt-10 flex flex-wrap items-center justify-center gap-3.5"
+          >
+            {tools.map((tool) => {
+              const name = typeof tool === "string" ? tool : tool.name;
+              const href = typeof tool === "string" ? undefined : tool.href;
+              const content = (
+                <>
+                  <ToolIcon tool={name} />
+                  <span className="text-sm font-medium text-ink">{name}</span>
+                </>
+              );
+              return (
+                <StaggerItem
+                  key={name}
+                  hoverY={-4}
+                  hoverScale={1.03}
+                  className="rounded-2xl bg-white border border-black/10 shadow-sm hover:shadow-md transition-shadow"
+                >
+                  {href ? (
+                    <Link href={href} className="flex items-center gap-2.5 px-4 py-3">
+                      {content}
+                    </Link>
+                  ) : (
+                    <div className="flex items-center gap-2.5 px-4 py-3">
+                      {content}
+                    </div>
+                  )}
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+        )}
 
         <ScrollReveal delay={0.12} className="mt-8">
           <Link

@@ -206,6 +206,70 @@ export const BLOCK_TEMPLATES: BlockTemplate[] = [
     },
   },
   {
+    type: "subpage_hero",
+    label: "Subpage Hero",
+    description: "Clean editorial hero with breadcrumbs, headline, CTAs, and optional stats.",
+    defaultData: {
+      eyebrow: "PRODUCTS",
+      headline: "Everything You Need to Run Business on WhatsApp",
+      subheadline: "Automate marketing, sales, and customer support on the Official WhatsApp Business API.",
+      breadcrumbs: [{ label: "Home", href: "/" }, { label: "Products" }],
+      primary_cta: { label: "Get Started Free", href: "https://connect.qklly.ai/register" },
+      secondary_cta: { label: "Book a Demo", href: "https://wa.me/917994177751" },
+      stats: [],
+    },
+  },
+  {
+    type: "card_grid",
+    label: "Card Grid / Directory",
+    description: "Responsive flat or grouped card grid for hubs, benefits, and use cases.",
+    defaultData: {
+      eyebrow: "EXPLORE",
+      heading: "Browse Capabilities",
+      description: "",
+      columns: 3,
+      surface: "canvas",
+      items: [
+        {
+          badge: "Marketing",
+          title: "Bulk Broadcasts",
+          description: "Send Meta-approved WhatsApp campaigns at scale with tracking.",
+          href: "/features/broadcast",
+        },
+      ],
+    },
+  },
+  {
+    type: "comparison_matrix",
+    label: "Comparison Matrix",
+    description: "Side-by-side table comparing plans or solutions with checkmarks.",
+    defaultData: {
+      eyebrow: "COMPARE",
+      heading: "Compare side by side",
+      columns: ["Basic", "Plus", "Pro"],
+      highlight_column: 1,
+      rows: [
+        { label: "Official WhatsApp API", values: [true, true, true] },
+        { label: "Team Agents", values: ["1", "10", "30"] },
+      ],
+    },
+  },
+  {
+    type: "contact_form",
+    label: "Contact / Lead Form",
+    description: "Inquiry form wired directly to the Django Leads endpoint.",
+    defaultData: {
+      eyebrow: "GET IN TOUCH",
+      heading: "Talk to our team",
+      description: "Share your goals and we'll get back to you within one business day.",
+      submit_label: "Send Message",
+      source_page: "/contact",
+      info_items: [
+        { label: "WhatsApp Sales", value: "+91 79941 77751", href: "https://wa.me/917994177751" },
+      ],
+    },
+  },
+  {
     type: "rich_text",
     label: "Rich Text / Article",
     description: "Clean editorial prose section for legal, about, or blog pages.",

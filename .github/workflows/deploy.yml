@@ -1,0 +1,46 @@
+name: Deploy to Server
+
+# Currently triggered manually via the Actions tab so pushes don't fail
+# before your server secrets are configured. Once SSH_HOST, SSH_USER,
+# SSH_KEY, and DEPLOY_PATH are added under Settings -> Secrets and variables
+# -> Actions, uncomment the `push` block below to auto-deploy on push to main.
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+jobs:
+  deploy:
+    name: Deploy via SSH
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script: |
+            set -e
+            cd "${{ secrets.DEPLOY_PATH }}"
+            git pull origin main
+
+            # --- Backend ---
+            cd backend
+            if [ -d ".venv" ]; then
+              source .venv/bin/activate
+            fi
+            pip install -r requirements.txt
+            python manage.py migrate --noinput
+            python manage.py collectstatic --noinput || true
+            deactivate || true
+
+            # --- Frontend ---
+            cd ../frontend
+            npm ci
+            npm run build
+
+            # --- Restart services (adjust to match your server: systemd, pm2, docker, etc.) ---
+            # sudo systemctl restart qklly-backend qklly-frontend
+            # pm2 restart all

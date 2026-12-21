@@ -108,6 +108,8 @@ export default function DarkCtaFooter({
                 className="max-w-md flex items-center gap-2 p-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15"
               >
                 <input
+                  id="footer-email"
+                  name="email"
                   type="email"
                   required
                   value={email}
@@ -156,9 +158,9 @@ export default function DarkCtaFooter({
 
         {/* White Rounded-Top Footer Card */}
         <ScrollReveal scale={0.97} delay={0.08} className="bg-canvas text-ink rounded-t-[2rem] px-6 sm:px-10 pt-10 pb-8 shadow-2xl overflow-hidden">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-black/5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pb-10 border-b border-black/5">
             {footerColumns.map((col) => (
-              <div key={col.title}>
+              <nav key={col.title} aria-label={col.title}>
                 <div className="text-xs font-semibold uppercase tracking-wider text-muted mb-4">
                   {col.title}
                 </div>
@@ -174,7 +176,7 @@ export default function DarkCtaFooter({
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             ))}
           </div>
 

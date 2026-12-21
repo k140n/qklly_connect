@@ -33,7 +33,13 @@ export default function WorkflowSteps({
   const eyebrow = (data.eyebrow as string) || "HOW IT WORKS";
   const heading = (data.heading as string) || "Onboarding, zero guesswork";
   const steps =
-    (data.steps as { step: string; title: string; description: string }[]) || [];
+    (data.steps as {
+      step: string;
+      title: string;
+      description: string;
+      image_url?: string;
+      image_alt?: string;
+    }[]) || [];
   const cta = (data.cta as { label: string; href: string }) || {
     label: "Get Started",
     href: "https://connect.qklly.ai/register",
@@ -79,6 +85,19 @@ export default function WorkflowSteps({
                 hoverY={-4}
                 className="bg-surface rounded-3xl p-5 border border-black/5 hover:shadow-md transition-shadow flex flex-col justify-between gap-5"
               >
+                {s.image_url ? (
+                  <div className="h-32 rounded-2xl bg-white p-2 flex flex-col gap-1 overflow-hidden">
+                    <span className="text-[10px] font-mono font-semibold text-muted px-1">
+                      STEP {s.step || `0${idx + 1}`}
+                    </span>
+                    <img
+                      src={s.image_url}
+                      alt={s.image_alt || s.title}
+                      loading="lazy"
+                      className="w-full h-full object-contain min-h-0"
+                    />
+                  </div>
+                ) : (
                 <div className="h-28 rounded-2xl bg-white border border-black/5 p-3.5 flex flex-col justify-between">
                   <span className="text-[11px] font-mono font-semibold text-muted">
                     STEP {s.step || `0${idx + 1}`}
@@ -130,6 +149,7 @@ export default function WorkflowSteps({
                     </div>
                   )}
                 </div>
+                )}
 
                 <div>
                   <h3 className="text-base font-semibold text-ink">{s.title}</h3>

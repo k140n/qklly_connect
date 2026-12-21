@@ -33,7 +33,7 @@ Inspired by the **ChatGenAi** landing page aesthetic, adapted for **Qklly Connec
 | :--- | :--- | :--- | :--- |
 | **1** | **Floating Dark Pill Navbar** | Qklly Connect mark + `Products`, `Solutions`, `Pricing`, `Resources`, `FAQ` + `Book a Demo` / `Get Started` white pill CTA | `GlobalSettings.navbar` |
 | **2** | **Sky & Hills Hero + 3-Col App Mockup** | Eyebrow: `Meta Official Partner` • H1: *"AI WhatsApp Automation That Turns Chats Into Sales"* • 3-col Qklly Shared Inbox mockup (WhatsApp/Instagram threads, AI AnswerNode reply, customer CRM sidebar) + floating WhatsApp, Instagram, Shopify, Zoho icons | `hero_showcase` |
-| **3** | **Logo Strip** | *"Works with the tools you already run your business on"* — Shiprocket, Zoho, Google Sheets, n8n, Shopify, WooCommerce, GoTab, Wortal | `logo_strip` |
+| **3** | **Logo Strip** | *"Works with the tools you already run your business on"* — Shiprocket, Zoho, Google Sheets, n8n, Shopify, WooCommerce, GoTab | `logo_strip` |
 | **4** | **Problem Section (`THE PROBLEM`)** | *"Every missed WhatsApp chat is lost revenue"* — 3 cards: (1) *Slow replies lose leads*, (2) *Manual follow-ups don't scale* (comparison list vs. Qklly), (3) *Banned numbers from unofficial tools* | `problem_cards` |
 | **5** | **Split Value Prop** | *"AI chatbot that sells while you sleep"* — 5 checkmarks (Official WhatsApp API, AI AnswerNode 24/7, In-chat Catalog & Payments, Drip Campaigns, Human Agent Takeover) + zoomed Inbox & Customer Profile card | `split_feature` |
 | **6** | **How It Works (`HOW IT WORKS`)** | *"Onboarding, zero guesswork"* — 4 step cards: (1) *Connect WABA & Instagram*, (2) *Train AI AnswerNode & Flows*, (3) *Launch Broadcasts & CTWA*, (4) *Scale with Shared Inbox* + `Get Started` CTA | `workflow_steps` |

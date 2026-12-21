@@ -1,14 +1,18 @@
 export type CmsBlockType =
   | "hero_showcase"
+  | "subpage_hero"
   | "logo_strip"
   | "problem_cards"
   | "split_feature"
   | "workflow_steps"
   | "feature_bento"
+  | "card_grid"
+  | "comparison_matrix"
   | "integrations_strip"
   | "pricing_table"
   | "testimonials_carousel"
   | "faq_accordion"
+  | "contact_form"
   | "cta_banner"
   | "rich_text";
 
@@ -73,9 +77,21 @@ export interface PageDetail {
   published_at: string | null;
 }
 
+export interface NavDropdownLink {
+  label: string;
+  href: string;
+}
+
+export interface NavDropdownGroup {
+  title: string;
+  links: NavDropdownLink[];
+}
+
 export interface NavLink {
   label: string;
   href: string;
+  groups?: NavDropdownGroup[];
+  all_link?: NavDropdownLink;
 }
 
 export interface FooterColumn {
