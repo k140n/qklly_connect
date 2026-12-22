@@ -64,10 +64,10 @@ export default function FeatureBento({
               <div className="bg-white rounded-2xl p-4 border border-black/5 shadow-sm space-y-3">
                 <div className="text-xs font-semibold">AI Assistant</div>
                 <div className="text-xs bg-surface rounded-xl p-2.5 text-muted">
-                  How do I apply for WhatsApp Blue Tick?
+                  How do I connect my WhatsApp Business number?
                 </div>
                 <div className="text-xs bg-bubble rounded-xl p-2.5 text-ink">
-                  Qklly verifies your Meta Business Manager & submits the official request for you.
+                  Qklly verifies your Meta Business Manager & activates your official API number for you.
                 </div>
                 <div className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-surface text-[11px] text-muted">
                   <span>Ask anything...</span>

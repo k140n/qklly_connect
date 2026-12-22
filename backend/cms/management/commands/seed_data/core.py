@@ -233,13 +233,6 @@ HOME_BLOCKS = [
                             "href": "/features/ai-whatsapp-chatbot",
                             "link_label": "AI chatbot",
                         },
-                        {
-                            "badge": "Channel",
-                            "title": "Calling API",
-                            "description": "Voice calls inside WhatsApp with transcripts and routing.",
-                            "href": "/features/whatsapp-business-calling-api",
-                            "link_label": "Calling API",
-                        },
                     ],
                 },
             ],
@@ -255,7 +248,7 @@ HOME_BLOCKS = [
             "eyebrow": "HOW IT WORKS",
             "heading": "How it works",
             "steps": [
-                {"step": "01", "title": "Set up and verify", "description": "Business verification, number migration, and Blue Tick application."},
+                {"step": "01", "title": "Set up and verify", "description": "Business verification and seamless number migration."},
                 {"step": "02", "title": "Design messages", "description": "Templates, forms, and flows submitted for Meta approval."},
                 {"step": "03", "title": "Connect your tools", "description": "Chatbot built around your FAQs with your CRM and store linked."},
                 {"step": "04", "title": "Train and go live", "description": "Team training, launch support, and ongoing assistance."},
@@ -309,13 +302,6 @@ HOME_BLOCKS = [
                     "link_label": "Learn more",
                 },
                 {
-                    "badge": "Trust",
-                    "title": "Blue Tick",
-                    "description": "Apply for official Meta verified badge status.",
-                    "href": "/features/whatsapp-blue-tick",
-                    "link_label": "Learn more",
-                },
-                {
                     "badge": "AI",
                     "title": "AI chatbot",
                     "description": "Answer FAQs and qualify leads 24/7.",
@@ -341,13 +327,6 @@ HOME_BLOCKS = [
                     "title": "Team inbox",
                     "description": "Collaborate across agents on one number.",
                     "href": "/features/whatsapp-team-inbox",
-                    "link_label": "Learn more",
-                },
-                {
-                    "badge": "Voice",
-                    "title": "Calling API",
-                    "description": "Handle voice calls directly inside WhatsApp.",
-                    "href": "/features/whatsapp-business-calling-api",
                     "link_label": "Learn more",
                 },
             ],
@@ -400,6 +379,13 @@ HOME_BLOCKS = [
                     "description": "Send verified alerts and account updates securely.",
                     "href": "/solutions/banking-and-fintech",
                     "link_label": "Explore Finance",
+                },
+                {
+                    "badge": "Industry",
+                    "title": "Real Estate",
+                    "description": "Qualify property leads, schedule site visits, and share listings.",
+                    "href": "/solutions",
+                    "link_label": "Explore Real Estate",
                 },
             ],
             "footer_links": [
@@ -738,19 +724,13 @@ PRODUCTS_BLOCKS = [
                             "description": "Collect structured info with interactive forms.",
                             "href": "/features/whatsapp-forms",
                         },
-                        {
-                            "badge": "Marketing",
-                            "title": "Blue Tick Verification",
-                            "description": "Get your business verified on WhatsApp.",
-                            "href": "/features/whatsapp-blue-tick",
-                        },
                     ],
                 },
                 {
                     "id": "sales",
                     "eyebrow": "SALES",
                     "title": "Automate Conversations Into Revenue",
-                    "description": "Qualify leads, share catalogs, call prospects, and collect payments in-chat.",
+                    "description": "Qualify leads, share catalogs, and collect payments in-chat.",
                     "items": [
                         {
                             "badge": "Sales",
@@ -769,12 +749,6 @@ PRODUCTS_BLOCKS = [
                             "title": "Interactive Message",
                             "description": "Send order updates with quick-reply buttons.",
                             "href": "/features/whatsapp-interactive-messages",
-                        },
-                        {
-                            "badge": "Sales",
-                            "title": "Business Calling API",
-                            "description": "Make and receive voice calls directly inside WhatsApp chat threads.",
-                            "href": "/features/whatsapp-business-calling-api",
                         },
                     ],
                 },

@@ -22,7 +22,6 @@ import {
 import {
   HeroChatBubble,
   HeroCopyReveal,
-  HeroHillsLayer,
   HeroShowcaseStage,
 } from "./HeroMotion";
 
@@ -75,7 +74,7 @@ const QUEUED_THREADS = [
     initials: "PN",
     avatarBg: "bg-violet-100 text-violet-800",
     time: "4h",
-    msg: "Need Blue Tick verification setup...",
+    msg: "Need WhatsApp API onboarding setup...",
   },
   {
     name: "Rohan Das",
@@ -115,7 +114,7 @@ export default function HeroShowcase({
   };
 
   return (
-    <section className="relative pt-28 pb-24 sm:pb-32 overflow-x-clip overflow-y-hidden bg-gradient-to-b from-[#6CC4F2] via-[#BDE4FA] to-[#E9F6FC]">
+    <section className="relative pt-28 pb-16 sm:pb-20 overflow-x-clip overflow-y-hidden bg-gradient-to-b from-[#6CC4F2] via-[#BDE4FA] to-white">
       {/* Soft Cloud Glows in Sky Backdrop */}
       <div
         aria-hidden
@@ -480,22 +479,6 @@ export default function HeroShowcase({
           </div>
         </HeroShowcaseStage>
       </div>
-
-      {/* Foreground Lush Green Rolling Hills Overlapping Bottom of Mockup */}
-      <HeroHillsLayer>
-        <div className="relative w-full">
-          <Image
-            src="/images/hero-hills.png"
-            alt=""
-            width={1344}
-            height={478}
-            priority
-            className="block w-full h-[195px] sm:h-[260px] lg:h-[300px] xl:h-[325px] object-cover object-top drop-shadow-[0_-10px_28px_rgba(30,75,20,0.16)]"
-          />
-          {/* Clean white ground band blending into LogoStrip below */}
-          <div className="w-full h-5 bg-white" />
-        </div>
-      </HeroHillsLayer>
     </section>
   );
 }

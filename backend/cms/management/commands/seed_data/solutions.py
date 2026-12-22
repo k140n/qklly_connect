@@ -155,13 +155,6 @@ SOLUTION_PAGES = [
                 "link_label": "Explore Forms & Flows",
             },
             {
-                "badge": "Trust",
-                "title": "Blue Tick Verification",
-                "description": "Apply for the official verified badge to boost open rates and brand credibility.",
-                "href": "/features/whatsapp-blue-tick",
-                "link_label": "Explore Blue Tick",
-            },
-            {
                 "badge": "Catalog",
                 "title": "Product Drops via Catalog",
                 "description": "Share curated product collections inside your campaigns so buyers order in a few taps.",
@@ -250,13 +243,6 @@ SOLUTION_PAGES = [
                 "href": "/integrations/zoho",
                 "link_label": "Explore Zoho Integration",
             },
-            {
-                "badge": "Voice",
-                "title": "WhatsApp Calling API",
-                "description": "Jump onto a voice call inside WhatsApp when high-value prospects want to speak live.",
-                "href": "/features/whatsapp-business-calling-api",
-                "link_label": "Explore Calling API",
-            },
         ],
         workflow_steps=[
             {"step": "01", "title": "Capture inbound leads", "description": "Pull inquiries from CTWA ads, Instagram DMs, and your website widget into one inbox."},
@@ -287,7 +273,7 @@ SOLUTION_PAGES = [
         seo_title="WhatsApp Customer Support Software & Shared Inbox | Qklly Connect",
         meta_description=(
             "Deliver fast 24/7 customer support on WhatsApp with AI AnswerNode, shared team inbox, "
-            "agent routing, and WhatsApp Calling API."
+            "and smart agent routing."
         ),
         eyebrow="SOLUTION · SUPPORT",
         headline="Instant Answers, Human Touch When It Matters",
@@ -317,13 +303,6 @@ SOLUTION_PAGES = [
                 "description": "Train AI AnswerNode on your docs, policies, and URLs so routine questions are resolved instantly.",
                 "href": "/features/ai-whatsapp-chatbot",
                 "link_label": "Explore AI Chatbot",
-            },
-            {
-                "badge": "Voice",
-                "title": "Calling API Escalations",
-                "description": "Offer voice calls directly inside WhatsApp for urgent or complex support issues.",
-                "href": "/features/whatsapp-business-calling-api",
-                "link_label": "Explore Calling API",
             },
             {
                 "badge": "Feedback",
@@ -513,13 +492,6 @@ SOLUTION_PAGES = [
                 "href": "/features/ctwa",
                 "link_label": "Explore CTWA Ads",
             },
-            {
-                "badge": "Voice",
-                "title": "Direct WhatsApp Calling",
-                "description": "Let travelers call your desk directly inside WhatsApp for urgent itinerary help.",
-                "href": "/features/whatsapp-business-calling-api",
-                "link_label": "Explore Calling API",
-            },
         ],
         workflow_steps=[
             {"step": "01", "title": "Publish packages", "description": "Upload your top itineraries and FAQs so travelers get instant details."},
@@ -591,20 +563,6 @@ SOLUTION_PAGES = [
                 "href": "/features/whatsapp-team-inbox",
                 "link_label": "Explore Team Inbox",
             },
-            {
-                "badge": "Trust",
-                "title": "Official Blue Tick",
-                "description": "Help patients immediately recognize your verified clinic or hospital account.",
-                "href": "/features/whatsapp-blue-tick",
-                "link_label": "Explore Blue Tick",
-            },
-            {
-                "badge": "Calling",
-                "title": "Patient Voice Support",
-                "description": "Support direct calls inside WhatsApp for rescheduling or urgent guidance.",
-                "href": "/features/whatsapp-business-calling-api",
-                "link_label": "Explore Calling API",
-            },
         ],
         workflow_steps=[
             {"step": "01", "title": "Verify your clinic", "description": "Complete official Meta business verification for compliant patient messaging."},
@@ -641,20 +599,13 @@ SOLUTION_PAGES = [
         ),
         stats=[
             {"value": "Official", "label": "Meta Business API"},
-            {"value": "Blue Tick", "label": "Verified brand trust"},
+            {"value": "Verified", "label": "Trusted business setup"},
             {"value": "24/7", "label": "Query resolution"},
             {"value": "Logs", "label": "Activity & IP controls"},
         ],
         use_cases_heading="Trusted workflows for fintechs, NBFCs, and advisory teams",
         use_cases_description="Automate routine updates while keeping sensitive escalations with your team.",
         use_cases=[
-            {
-                "badge": "Trust",
-                "title": "Blue Tick Verification",
-                "description": "Stand out with a verified business badge so customers trust every notification.",
-                "href": "/features/whatsapp-blue-tick",
-                "link_label": "Explore Blue Tick",
-            },
             {
                 "badge": "Alerts",
                 "title": "Account & Due-Date Alerts",
@@ -692,7 +643,7 @@ SOLUTION_PAGES = [
             },
         ],
         workflow_steps=[
-            {"step": "01", "title": "Complete verification", "description": "Onboard onto the official WhatsApp Business API and apply for Blue Tick."},
+            {"step": "01", "title": "Complete verification", "description": "Onboard onto the official WhatsApp Business API with guided Meta setup."},
             {"step": "02", "title": "Approve templates", "description": "Submit utility and reminder templates for Meta review."},
             {"step": "03", "title": "Connect systems", "description": "Use REST APIs and webhooks to trigger alerts from your existing software."},
             {"step": "04", "title": "Monitor & scale", "description": "Manage escalations with team routing, activity logs, and IP controls."},
@@ -840,13 +791,6 @@ SOLUTION_PAGES = [
                 "link_label": "Explore AI Chatbot",
             },
             {
-                "badge": "Voice",
-                "title": "Calling API & Transcripts",
-                "description": "Enable voice calls inside WhatsApp with call recording and transcripts.",
-                "href": "/features/whatsapp-business-calling-api",
-                "link_label": "Explore Calling API",
-            },
-            {
                 "badge": "APIs",
                 "title": "High-Volume Integrations",
                 "description": "Connect CRMs, ERPs, and custom data pipelines via REST API (360 calls/min) and webhooks.",
@@ -863,7 +807,7 @@ SOLUTION_PAGES = [
         ],
         workflow_steps=[
             {"step": "01", "title": "Scope architecture", "description": "Map your numbers, teams, CRM integrations, and volume requirements with our specialists."},
-            {"step": "02", "title": "Verify & migrate", "description": "Complete Meta verification, Blue Tick application, and seamless number migration."},
+            {"step": "02", "title": "Verify & migrate", "description": "Complete Meta verification and seamless number migration."},
             {"step": "03", "title": "Integrate stack", "description": "Wire REST APIs, webhooks, AI AnswerNode knowledge bases, and routing rules."},
             {"step": "04", "title": "Train & optimize", "description": "Roll out across departments with dedicated support and ongoing optimization."},
         ],

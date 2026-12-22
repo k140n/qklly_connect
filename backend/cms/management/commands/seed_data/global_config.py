@@ -17,7 +17,6 @@ GLOBAL_SETTINGS = {
                         {"label": "WhatsApp", "href": "/products#whatsapp"},
                         {"label": "Instagram", "href": "/features/instagram-dm-automation"},
                         {"label": "Website chat widget", "href": "/features/ai-whatsapp-chatbot"},
-                        {"label": "Calling API", "href": "/features/whatsapp-business-calling-api"},
                     ],
                 },
                 {
@@ -27,7 +26,6 @@ GLOBAL_SETTINGS = {
                         {"label": "Click-to-WhatsApp ads", "href": "/features/ctwa"},
                         {"label": "Drip campaigns", "href": "/features/drip-campaign"},
                         {"label": "Forms and flows", "href": "/features/whatsapp-forms"},
-                        {"label": "Blue Tick", "href": "/features/whatsapp-blue-tick"},
                     ],
                 },
                 {

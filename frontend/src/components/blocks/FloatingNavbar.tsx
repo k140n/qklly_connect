@@ -79,29 +79,24 @@ export default function FloatingNavbar({
           initial={prefersReduced ? false : { y: -16, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.45, ease: MOTION_EASE }}
-          className={`bg-dark-pill/95 backdrop-blur-md text-white rounded-full flex items-center justify-between gap-4 border transition-all duration-300 ${
+          className={`bg-white/95 backdrop-blur-md text-ink rounded-full flex items-center justify-between gap-4 border transition-all duration-300 ${
             scrolled
-              ? "px-3 py-1.5 shadow-2xl border-white/15 scale-[0.99]"
-              : "px-3.5 py-2 shadow-xl border-white/10 scale-100"
+              ? "px-4 py-1.5 shadow-xl border-black/10 scale-[0.99]"
+              : "px-4 py-2 shadow-lg border-black/5 scale-100"
           }`}
         >
-          <Link href="/" className="flex items-center gap-2.5 pl-1 shrink-0">
-            <span className="h-7 w-7 rounded-lg bg-white flex items-center justify-center shadow-sm p-0.5 shrink-0">
-              <Image
-                src="/images/qklly-icon.png"
-                alt={settings?.site_name || "Qklly Connect"}
-                width={28}
-                height={28}
-                className="w-full h-full object-contain"
-                priority
-              />
-            </span>
-            <span className="font-semibold text-sm tracking-tight whitespace-nowrap">
-              {settings?.site_name || "Qklly Connect"}
-            </span>
+          <Link href="/" className="flex items-center pl-1 shrink-0">
+            <Image
+              src="/images/qklly-logo.png"
+              alt={settings?.site_name || "Qklly Connect"}
+              width={2000}
+              height={362}
+              className="h-5 sm:h-[22px] w-auto object-contain"
+              priority
+            />
           </Link>
 
-          <div className="hidden lg:flex items-center gap-5 text-xs font-medium text-white/80">
+          <div className="hidden lg:flex items-center gap-5 text-xs font-medium text-ink/75">
             {links.map((item) =>
               item.groups?.length ? (
                 <button
@@ -125,8 +120,8 @@ export default function FloatingNavbar({
                       cur === item.label ? null : item.label
                     );
                   }}
-                  className={`inline-flex items-center gap-1 py-1 hover:text-white transition cursor-pointer ${
-                    activeDropdown === item.label ? "text-white" : ""
+                  className={`inline-flex items-center gap-1 py-1 hover:text-ink transition cursor-pointer ${
+                    activeDropdown === item.label ? "text-ink" : ""
                   }`}
                 >
                   {item.label}
@@ -141,7 +136,7 @@ export default function FloatingNavbar({
                   key={item.href + item.label}
                   href={item.href}
                   onMouseEnter={() => setActiveDropdown(null)}
-                  className="hover:text-white transition py-1"
+                  className="hover:text-ink transition py-1"
                 >
                   {item.label}
                 </Link>
@@ -152,13 +147,13 @@ export default function FloatingNavbar({
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href="https://connect.qklly.ai/login"
-              className="hidden sm:inline-flex items-center px-3 py-1.5 text-xs font-medium text-white/80 hover:text-white transition"
+              className="hidden sm:inline-flex items-center px-3 py-1.5 text-xs font-medium text-ink/75 hover:text-ink transition"
             >
               Log in
             </Link>
             <Link
               href={ctaUrl}
-              className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full bg-white text-dark-pill text-xs font-semibold hover:bg-white/90 hover:scale-[1.03] active:scale-[0.98] transition whitespace-nowrap"
+              className="hidden sm:inline-flex items-center px-4 py-1.5 rounded-full bg-dark-pill text-white text-xs font-semibold hover:bg-dark-pill/90 hover:scale-[1.03] active:scale-[0.98] transition whitespace-nowrap"
             >
               {ctaLabel}
             </Link>
@@ -167,7 +162,7 @@ export default function FloatingNavbar({
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={open}
-              className="lg:hidden p-1.5 rounded-full hover:bg-white/10 cursor-pointer"
+              className="lg:hidden p-1.5 rounded-full text-ink hover:bg-black/5 cursor-pointer"
             >
               {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -189,7 +184,7 @@ export default function FloatingNavbar({
               transition={{ duration: 0.18, ease: MOTION_EASE }}
               className="hidden lg:block absolute inset-x-0 top-full pt-2"
             >
-              <div className="bg-white text-ink rounded-2xl border border-black/10 shadow-2xl p-6">
+              <div className="bg-white/95 backdrop-blur-md text-ink rounded-2xl border border-black/10 shadow-2xl p-6">
               <div
                 className={`grid gap-6 ${
                   activeItem.groups.length >= 4
@@ -252,11 +247,11 @@ export default function FloatingNavbar({
                   : { opacity: 0, y: -8, scale: 0.98 }
               }
               transition={{ duration: 0.2, ease: MOTION_EASE }}
-              className="mt-2 lg:hidden bg-dark-pill text-white rounded-2xl p-4 border border-white/10 shadow-xl space-y-1 origin-top max-h-[75vh] overflow-y-auto"
+              className="mt-2 lg:hidden bg-white/95 backdrop-blur-md text-ink rounded-2xl p-4 border border-black/10 shadow-xl space-y-1 origin-top max-h-[75vh] overflow-y-auto"
             >
               {links.map((item) =>
                 item.groups?.length ? (
-                  <div key={item.label} className="border-b border-white/5 pb-1">
+                  <div key={item.label} className="border-b border-black/5 pb-1">
                     <button
                       type="button"
                       aria-expanded={mobileExpanded === item.label}
@@ -265,7 +260,7 @@ export default function FloatingNavbar({
                           cur === item.label ? null : item.label
                         )
                       }
-                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-white/90 hover:bg-white/10 transition cursor-pointer"
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm text-ink/90 hover:bg-black/5 transition cursor-pointer"
                     >
                       <span>{item.label}</span>
                       <ChevronDown
@@ -278,7 +273,7 @@ export default function FloatingNavbar({
                       <div className="px-3 pb-2 space-y-3">
                         {item.groups.map((group) => (
                           <div key={group.title} className="space-y-1">
-                            <div className="text-[11px] font-bold uppercase tracking-wider text-white/50 pt-1">
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-brand pt-1">
                               {group.title}
                             </div>
                             {group.links.map((link) => (
@@ -286,7 +281,7 @@ export default function FloatingNavbar({
                                 key={link.href + link.label}
                                 href={link.href}
                                 onClick={() => setOpen(false)}
-                                className="block py-1 text-sm text-white/80 hover:text-white"
+                                className="block py-1 text-sm text-ink/80 hover:text-ink"
                               >
                                 {link.label}
                               </Link>
@@ -297,7 +292,7 @@ export default function FloatingNavbar({
                           <Link
                             href={item.all_link.href}
                             onClick={() => setOpen(false)}
-                            className="block pt-1 text-xs font-semibold text-white hover:underline"
+                            className="block pt-1 text-xs font-semibold text-brand hover:underline"
                           >
                             {item.all_link.label} →
                           </Link>
@@ -310,7 +305,7 @@ export default function FloatingNavbar({
                     key={item.href + item.label}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block px-3 py-2.5 rounded-xl text-sm text-white/85 hover:bg-white/10 transition"
+                    className="block px-3 py-2.5 rounded-xl text-sm text-ink/85 hover:bg-black/5 transition"
                   >
                     {item.label}
                   </Link>
@@ -320,14 +315,14 @@ export default function FloatingNavbar({
                 <Link
                   href="https://connect.qklly.ai/login"
                   onClick={() => setOpen(false)}
-                  className="block text-center px-4 py-2 rounded-full border border-white/20 text-white text-sm font-medium"
+                  className="block text-center px-4 py-2 rounded-full border border-black/15 text-ink text-sm font-medium"
                 >
                   Log in
                 </Link>
                 <Link
                   href={ctaUrl}
                   onClick={() => setOpen(false)}
-                  className="block text-center px-4 py-2.5 rounded-full bg-white text-dark-pill text-sm font-semibold"
+                  className="block text-center px-4 py-2.5 rounded-full bg-dark-pill text-white text-sm font-semibold"
                 >
                   {ctaLabel}
                 </Link>

@@ -1,13 +1,12 @@
 """Product & feature landing pages (/features/<slug>).
 
-Phase 2 (Channels & Marketing — 7 pages):
+Phase 2 (Channels & Marketing — 6 pages):
   1. features/instagram-dm-automation
   2. features/broadcast
   3. features/ctwa
   4. features/drip-campaign
   5. features/catalog
   6. features/whatsapp-forms
-  7. features/whatsapp-blue-tick
 """
 
 from cms.models import Page
@@ -755,147 +754,9 @@ FEATURE_PAGES = [
         ],
     },
     # -----------------------------------------------------------------------
-    # 7. WhatsApp Blue Tick Verification
+    # PHASE 3 — Sales & Support (4 pages)
     # -----------------------------------------------------------------------
-    {
-        "slug": "features/whatsapp-blue-tick",
-        "title": "WhatsApp Blue Tick Verification",
-        "page_type": Page.PageType.FEATURE,
-        "status": Page.Status.PUBLISHED,
-        "seo_title": "WhatsApp Verified Badge - Free Blue Tick | Qklly Connect",
-        "meta_description": (
-            "Check eligibility, benefits, and steps to apply for Meta's official WhatsApp Blue Tick "
-            "verified badge (formerly Green Tick) for free with Qklly Connect."
-        ),
-        "structured_data_type": Page.SchemaType.FAQ,
-        "blocks": [
-            {
-                "id": "bt-hero",
-                "type": "subpage_hero",
-                "data": {
-                    "image_url": "/images/pages/blue-tick-hero.webp",
-                    "image_alt": "WhatsApp Blue Tick",
-                    "eyebrow": "VERIFIED BADGE",
-                    "headline": "Get a Verified Blue Tick Badge on Your WhatsApp",
-                    "subheadline": (
-                        "Build instant trust and authority with Meta's official verified badge "
-                        "(formerly the Green Tick). Apply for free through Qklly Connect."
-                    ),
-                    "breadcrumbs": [
-                        {"label": "Home", "href": "/"},
-                        {"label": "Products", "href": "/products"},
-                        {"label": "Blue Tick Verification"},
-                    ],
-                    "primary_cta": {"label": "Apply for Blue Tick", "href": "#apply-blue-tick"},
-                    "secondary_cta": {"label": "Talk to an Expert", "href": "https://wa.me/917994177751"},
-                },
-            },
-            {
-                "id": "bt-benefits",
-                "type": "card_grid",
-                "data": {
-                    "eyebrow": "WHY IT MATTERS",
-                    "heading": "Why a Verified Badge Matters for Your Brand",
-                    "columns": 3,
-                    "surface": "surface",
-                    "items": [
-                        {"badge": "Trust", "title": "Brand Credibility Boost", "description": "Your official display name and Meta-verified badge appear right in customer chats."},
-                        {"badge": "Safety", "title": "Protection Against Impersonation", "description": "Help customers spot your real business and avoid fake accounts."},
-                        {"badge": "Compliance", "title": "Lower Ban Risk", "description": "Verified WABA accounts operate on official Meta rails with strong trust signals."},
-                        {"badge": "Engagement", "title": "Stronger Customer Confidence", "description": "Higher open and reply rates when messages come from a verified brand."},
-                        {"badge": "Conversion", "title": "Higher Conversion Rates", "description": "Brands see stronger customer trust and up to 40% better conversion rates."},
-                    ],
-                },
-            },
-            {
-                "id": "bt-eligibility",
-                "type": "card_grid",
-                "data": {
-                    "eyebrow": "ELIGIBILITY",
-                    "heading": "Requirements to Apply for WhatsApp Blue Tick",
-                    "columns": 4,
-                    "surface": "canvas",
-                    "items": [
-                        {"badge": "Step 1", "title": "Reputable Business", "description": "A well-known, established brand with a clear public presence."},
-                        {"badge": "Step 2", "title": "WhatsApp API Setup", "description": "An active WhatsApp Business API account via an official partner like Qklly Connect."},
-                        {"badge": "Step 3", "title": "Meta Verification", "description": "Completed business verification inside Meta Business Manager."},
-                        {"badge": "Step 4", "title": "Authentic PR Articles", "description": "At least five genuine PR or news articles featuring your business."},
-                    ],
-                },
-            },
-            {
-                "id": "bt-steps",
-                "type": "workflow_steps",
-                "data": {
-                    "eyebrow": "HOW TO APPLY",
-                    "heading": "How to Apply with Qklly Connect",
-                    "steps": [
-                        {"step": "01", "title": "Log In to Dashboard", "description": "Create or sign in to Qklly Connect with an approved WhatsApp Business API number."},
-                        {"step": "02", "image_url": "/images/pages/blue-tick-apply.webp", "title": "Click Apply for Blue Tick", "description": "Navigate to Dashboard → Apply for Blue Tick and click Apply."},
-                        {"step": "03", "image_url": "/images/pages/blue-tick-form.webp", "title": "Submit Your Details", "description": "Share your website, display name, and PR links in the application form."},
-                        {"step": "04", "title": "Meta Review", "description": "Meta reviews your profile and grants the verified Blue Tick upon approval."},
-                    ],
-                    "cta": {"label": "Open Dashboard", "href": "https://connect.qklly.ai/register"},
-                },
-            },
-            {
-                "id": "apply-blue-tick",
-                "type": "contact_form",
-                "data": {
-                    "eyebrow": "BLUE TICK APPLICATION",
-                    "heading": "Get Your Blue Tick Badge",
-                    "description": "Share your business details and display name. Our onboarding team will guide your Meta verification submission.",
-                    "submit_label": "Submit Blue Tick Request",
-                    "source_page": "/features/whatsapp-blue-tick",
-                    "info_items": [
-                        {"label": "WhatsApp Onboarding", "value": "+91 79941 77751", "href": "https://wa.me/917994177751"},
-                        {"label": "Good to know", "value": "WhatsApp renamed the Green Tick to the Blue Tick for verified API accounts."},
-                    ],
-                },
-            },
-            {
-                "id": "bt-faq",
-                "type": "faq_accordion",
-                "data": {
-                    "eyebrow": "FAQ",
-                    "heading": "Blue Tick Verification FAQs",
-                    "items": [
-                        {
-                            "question": "Is the Verified Badge on WhatsApp free?",
-                            "answer": "If you are using the WhatsApp Business API, applying for the official verified badge is completely free—no extra subscription fee is required.",
-                        },
-                        {
-                            "question": "What if my WhatsApp Blue Tick application is rejected?",
-                            "answer": "Rejection does not affect your ability to message customers. You can strengthen your brand PR coverage and reapply after Meta's cooldown period.",
-                        },
-                        {
-                            "question": "Can I use the WhatsApp Business API without a Blue Tick?",
-                            "answer": "Yes. You can use all Qklly Connect features—broadcasts, AI chatbots, catalogs, and team inbox—even before receiving the verified badge.",
-                        },
-                        {
-                            "question": "How long does the verification process take?",
-                            "answer": "Meta handles reviews directly and typically responds within a few business days to a couple of weeks depending on verification queue volume.",
-                        },
-                    ],
-                },
-            },
-            {
-                "id": "bt-cta",
-                "type": "cta_banner",
-                "data": {
-                    "heading": "Ready to verify your brand on WhatsApp?",
-                    "subtext": "Start on the Official WhatsApp Business API with free onboarding on every plan.",
-                    "placeholder": "Enter your work email",
-                    "cta_label": "Try for free",
-                    "rating_label": "Official Meta Business Partner",
-                },
-            },
-        ],
-    },
-    # -----------------------------------------------------------------------
-    # PHASE 3 — Sales & Support (5 pages)
-    # -----------------------------------------------------------------------
-    # 8. AI WhatsApp Chatbot
+    # 7. AI WhatsApp Chatbot
     # -----------------------------------------------------------------------
     {
         "slug": "features/ai-whatsapp-chatbot",
@@ -1246,137 +1107,7 @@ FEATURE_PAGES = [
         ],
     },
     # -----------------------------------------------------------------------
-    # 11. WhatsApp Business Calling API
-    # -----------------------------------------------------------------------
-    {
-        "slug": "features/whatsapp-business-calling-api",
-        "title": "WhatsApp Business Calling API",
-        "page_type": Page.PageType.FEATURE,
-        "status": Page.Status.PUBLISHED,
-        "seo_title": "WhatsApp Business Calling API - Voice Calls | Qklly Connect",
-        "meta_description": (
-            "Add user- and business-initiated voice calls directly inside WhatsApp chat threads "
-            "with call logs, IVR dialer, and click-to-call buttons."
-        ),
-        "structured_data_type": Page.SchemaType.FAQ,
-        "blocks": [
-            {
-                "id": "call-hero",
-                "type": "subpage_hero",
-                "data": {
-                    "image_url": "/images/pages/calling-hero.webp",
-                    "image_alt": "WhatsApp Business Calling API",
-                    "eyebrow": "VOICE & CALLING",
-                    "headline": "WhatsApp Business Calling API",
-                    "subheadline": (
-                        "Add voice calling to your WhatsApp Business workflow. No new app and no "
-                        "separate phone line—messaging and calling stay in the same thread."
-                    ),
-                    "breadcrumbs": [
-                        {"label": "Home", "href": "/"},
-                        {"label": "Products", "href": "/products"},
-                        {"label": "Business Calling API"},
-                    ],
-                    "primary_cta": {"label": "Request Access", "href": "/contact"},
-                    "secondary_cta": {"label": "Get Started", "href": "https://connect.qklly.ai/register"},
-                    "stats": [
-                        {"value": "1,000", "label": "Simultaneous inbound"},
-                        {"value": "1,000", "label": "Simultaneous outbound"},
-                        {"value": "100", "label": "Calls / customer / day"},
-                        {"value": "1", "label": "Unified chat thread"},
-                    ],
-                },
-            },
-            {
-                "id": "call-features",
-                "type": "card_grid",
-                "data": {
-                    "eyebrow": "FEATURES",
-                    "heading": "Key Features of WhatsApp Business Calling API",
-                    "columns": 3,
-                    "surface": "surface",
-                    "items": [
-                        {"badge": "Calling", "title": "User & Business-Initiated Calls", "description": "Receive inbound calls or place permission-based outbound calls right inside chat."},
-                        {"badge": "Control", "title": "Call Icon & Business Hours", "description": "Control call icon visibility, business hours routing, and agent availability."},
-                        {"badge": "UX", "title": "Click-to-Call & Deep Links", "description": "Embed call buttons in templates, flows, and deep links for instant escalation."},
-                        {"badge": "IVR", "title": "In-Call IVR Dialer", "description": "Route callers quickly to the right team or department inside WhatsApp."},
-                        {"badge": "Analytics", "title": "Call Logs & Analytics", "description": "Track call durations, outcomes, and agent performance in one dashboard."},
-                        {"badge": "Scale", "title": "Multiple-Number Management", "description": "Manage verified voice-enabled WhatsApp numbers across teams."},
-                    ],
-                },
-            },
-            {
-                "id": "call-steps",
-                "type": "workflow_steps",
-                "data": {
-                    "eyebrow": "HOW IT WORKS",
-                    "heading": "From First Message to First Call, All in One Thread",
-                    "steps": [
-                        {"step": "01", "title": "Connect with Qklly", "description": "Enable voice calling on your existing verified WhatsApp Business profile."},
-                        {"step": "02", "title": "Configure Setup", "description": "Set business hours, agent permissions, call buttons, routing, and IVR."},
-                        {"step": "03", "title": "Start the Call", "description": "Customers or agents initiate voice calls via button, link, or permission prompt."},
-                        {"step": "04", "title": "Continue in Chat", "description": "Share call summaries, documents, and next steps inside the same thread."},
-                    ],
-                    "cta": {"label": "Talk to Sales", "href": "https://wa.me/917994177751"},
-                },
-            },
-            {
-                "id": "call-usecases",
-                "type": "card_grid",
-                "data": {
-                    "eyebrow": "USE CASES",
-                    "heading": "Built for High-Trust Conversations",
-                    "columns": 4,
-                    "surface": "canvas",
-                    "items": [
-                        {"badge": "Finance", "title": "BFSI & Finance", "description": "Close high-intent financial leads faster with verified in-chat calling."},
-                        {"badge": "Retail", "title": "E-commerce & Retail", "description": "Escalate delivery or return issues from chat to voice in one click."},
-                        {"badge": "Health", "title": "Healthcare & Diagnostics", "description": "Connect patients directly with care coordinators without leaving WhatsApp."},
-                        {"badge": "Lending", "title": "Lending & Insurance", "description": "Handle renewals, verification, and collections with full thread context."},
-                    ],
-                },
-            },
-            {
-                "id": "call-faq",
-                "type": "faq_accordion",
-                "data": {
-                    "eyebrow": "FAQ",
-                    "heading": "WhatsApp Calling API FAQs",
-                    "items": [
-                        {
-                            "question": "Do businesses need permission to call customers on WhatsApp?",
-                            "answer": "Yes. Businesses must obtain customer permission before placing an outbound call, typically via an active conversation or call permission request template.",
-                        },
-                        {
-                            "question": "Can we share images and documents during or after a call?",
-                            "answer": "Yes. Because calling happens inside the WhatsApp chat thread, agents can send PDFs, quotes, and images seamlessly right alongside the call.",
-                        },
-                        {
-                            "question": "Does the Calling API support video calls?",
-                            "answer": "Currently the WhatsApp Business Calling API focuses on voice calls inside chat threads.",
-                        },
-                        {
-                            "question": "Can customers call from other countries?",
-                            "answer": "Yes. WhatsApp voice calls operate over the internet, making international calls frictionless without traditional carrier tolls.",
-                        },
-                    ],
-                },
-            },
-            {
-                "id": "call-cta",
-                "type": "cta_banner",
-                "data": {
-                    "heading": "Bring voice and chat together inside WhatsApp",
-                    "subtext": "Talk to our team to enable the WhatsApp Business Calling API.",
-                    "placeholder": "Enter your work email",
-                    "cta_label": "Request Access",
-                    "rating_label": "Official Meta Business Partner",
-                },
-            },
-        ],
-    },
-    # -----------------------------------------------------------------------
-    # 12. WhatsApp Shared Team Inbox
+    # 10. WhatsApp Shared Team Inbox
     # -----------------------------------------------------------------------
     {
         "slug": "features/whatsapp-team-inbox",
